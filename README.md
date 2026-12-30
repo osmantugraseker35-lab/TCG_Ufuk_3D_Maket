@@ -1,5 +1,7 @@
 # TCG Ufuk (A-591), yaklaşık 1:569 3D baskı maketi
 
+> **Baskı öncesi** · [Güncel parça ayarları ve 3MF dosyaları](BASKI.md). Aşağıdaki yön, destek veya kenarlık önerileri farklıysa güncel tabloyu kullanın.
+
 > Kişisel, hayran yapımı bir maket. Deniz Kuvvetleri, SSB, STM, tersane ya da başka bir kurumla bağlantısı yoktur.
 > Yalnız dış görünüş vardır. Teknik veri ya da referans olarak kullanılmamalıdır.
 
