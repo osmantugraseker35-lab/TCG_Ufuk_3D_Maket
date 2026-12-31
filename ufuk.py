@@ -127,7 +127,14 @@ def borda_no(u_orta, z, boy, yon):
 NO = ((29.6, 3.4, 3.3), (163.2, 3.3, 2.4))
 
 
-def korkuluk(pts, z, h=1.8):
+def duz_cita(a, b, zc):
+    """alti 45 derece, tepesi 0,45 mm duz korkuluk citasi"""
+    d = np.array([X(b[0]) - X(a[0]), b[1] - a[1]]); n = np.array([-d[1], d[0]])/np.linalg.norm(d)
+    return hull_pts([(X(u) + n[0]*q, y + n[1]*q, zc + dz) for u, y in (a, b)
+                     for q, dz in ((0, -.35), (.35, 0), (-.35, 0), (.35, .15), (-.35, .15), (.225, .3), (-.225, .3))])
+
+
+def korkuluk(pts, z, h=1.8, duz=False):
     """(u,y) hatti boyunca dikme + ust cita; dikme arasi 1.3 mm"""
     out = []
     for (a, b) in zip(pts, pts[1:]):
@@ -136,7 +143,8 @@ def korkuluk(pts, z, h=1.8):
         for i in range(n + 1):
             p = a + (b - a)*i/n
             out.append(box(p[0] - .35, p[0] + .35, p[1] - .35, p[1] + .35, z - .1, z + h))
-        out.append(cubuk((a[0], a[1], z + h - .3), (b[0], b[1], z + h - .3), .35, 4))
+        out.append(duz_cita(a, b, z + h - .3) if duz else
+                   cubuk((a[0], a[1], z + h - .3), (b[0], b[1], z + h - .3), .35, 4))
     return union(out)
 
 
@@ -199,7 +207,7 @@ def alt_yap():
     for s in (1, -1):
         y = s*4.2
         # saft kamasi: govdeden safta kadar dolu (ters baskida desteksiz)
-        g += H([(u, y + q, z) for q in (-.6, .6) for u, z in ((143, -4.2), (149, -5.0), (161.2, -5.0), (161.2, -2.2))])
+        g += H([(u, y + q, z) for q in (-.6, .6) for u, z in ((143, -4.2), (149, -5.0), (161.5, -5.0), (161.5, -2.2))])
         g += H([(u, y + a, -5.0 + b) for u in (148.5, 161.6) for a, b in ((-.8, 0), (0, .8), (.8, 0), (0, -.8))])
         p = cubuk((160.8, y, -5.0), (162.4, y, -5.0), .85, 24)
         for k in range(3):
@@ -385,8 +393,8 @@ def ust_yapi_yap():
     for u, y in ((88.5, -8.2), (117.0, 8.0), (81.5, 9.0)):
         ekle += [cyl(u, y, ZU - .1, ZU + 1.6, .65), cyl(u, y, ZU + 1.3, ZU + 2.35, .55, 1.3), cyl(u, y, ZU + 2.34, ZU + 3.7, 1.3, .4)]
     for s in (1, -1):
-        ekle.append(korkuluk([(82, s*11.0), (125, s*11.1), (133.3, s*10.9)], ZU, 1.6))
-    ekle.append(korkuluk([(133.3, -10.9), (133.3, 10.9)], ZU, 1.6))
+        ekle.append(korkuluk([(82, s*11.0), (125, s*11.1), (133.3, s*10.9)], ZU, 1.6, True))
+    ekle.append(korkuluk([(133.3, -10.9), (133.3, 10.9)], ZU, 1.6, True))
     g -= union(oyma)
     g += union(ekle)
     g -= union(cam)
