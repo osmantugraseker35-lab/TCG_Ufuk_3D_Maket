@@ -93,6 +93,8 @@ python ufuk.py .
 blender --background --factory-startup --python ufuk_blender.py -- .
 ```
 
+Made by [osmantugraseker35-lab](https://github.com/osmantugraseker35-lab) and [Slimoo-Official](https://github.com/Slimoo-Official).
+
 Code is MIT (`LICENSE`), models and images are CC BY 4.0 (`LICENSE-MODELS`).
 
 ---
@@ -173,5 +175,7 @@ Pim boşluğu yan başına 0,13 mm, standda 0,15 mm.
 python ufuk.py .
 blender --background --factory-startup --python ufuk_blender.py -- .
 ```
+
+Yapanlar: [osmantugraseker35-lab](https://github.com/osmantugraseker35-lab) ve [Slimoo-Official](https://github.com/Slimoo-Official).
 
 Kod MIT (`LICENSE`), modeller ve görseller CC BY 4.0 (`LICENSE-MODELS`).
